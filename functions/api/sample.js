@@ -1,5 +1,5 @@
 // Cloudflare Pages Function: POST /api/sample
-// 1) honeypot  2) Turnstile server-side check  3) deliver to hossein@hosseincut.me
+// 1) honeypot  2) Turnstile server-side check  3) return payload for browser delivery to hossein@hosseincut.me
 // Secrets (Pages > Settings > Variables and secrets): TURNSTILE_SECRET, WEB3FORMS_KEY
 
 const json = (obj, status = 200) =>
@@ -44,20 +44,17 @@ export async function onRequestPost({ request, env }) {
     `Videos per month: ${perMonth || '-'}`, `Monthly budget: ${budget || '-'}`, '', 'Notes:', notes || '-',
   ].join('\n');
 
-  const res = await fetch('https://api.web3forms.com/submit', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', accept: 'application/json' },
-    body: JSON.stringify({
+  // Web3Forms blocks server-to-server calls (Cloudflare challenge on the free plan),
+  // so after Turnstile passes we hand the payload + key to the browser, which posts it.
+  if (!env.WEB3FORMS_KEY) return json({ ok: false, error: 'Could not send right now. Please email hossein@hosseincut.me or message me on WhatsApp.' }, 502);
+  return json({
+    ok: true,
+    send: {
       access_key: env.WEB3FORMS_KEY,
       subject: `Free sample request from ${name}`,
       from_name: 'hosseincut.me',
       name, email, replyto: email, message,
-    }),
+    },
   });
-  const out = await res.json().catch(() => ({}));
-  if (!res.ok || !out.success)
-    return json({ ok: false, error: 'Could not send right now. Please email hossein@hosseincut.me or message me on WhatsApp.' }, 502);
-  return json({ ok: true });
 }
-
 export const onRequest = () => json({ ok: false, error: 'Method not allowed.' }, 405);

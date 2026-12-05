@@ -402,7 +402,7 @@ f.addEventListener('submit',e=>{e.preventDefault();
  if(!tok){ok.textContent='Please wait for the security check to finish, then send again.';return}
  const btn=document.getElementById('sendbtn');btn.disabled=true;ok.textContent='Sending...';
  const fd=new FormData(f);
- fetch('/api/sample',{method:'POST',body:fd}).then(r=>r.json().catch(()=>({ok:false}))).then(j=>{
+ fetch('/api/sample',{method:'POST',body:fd}).then(r=>r.json().catch(()=>({ok:false}))).then(j=>{if(j&&j.ok&&j.send)return fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(j.send)}).then(r=>r.json().catch(()=>({}))).then(o=>o&&o.success?{ok:true}:{ok:false,error:'Could not send right now. Please email hossein@hosseincut.me or message me on WhatsApp.'});return j}).then(j=>{
   if(j&&j.ok){ok.textContent='Thanks, '+document.getElementById('n').value.trim()+'. I got your request. I will reply by email with a delivery date for your sample, usually within one business day.';f.reset()}
   else{ok.textContent=(j&&j.error)||'Something went wrong. Please email hossein@hosseincut.me or message me on WhatsApp.'}
  }).catch(()=>{ok.textContent='Could not send. Please email hossein@hosseincut.me or message me on WhatsApp.'}).finally(()=>{btn.disabled=false;if(window.turnstile&&tsId!==null)turnstile.reset(tsId)});
