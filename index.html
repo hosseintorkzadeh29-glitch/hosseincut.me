@@ -219,7 +219,7 @@ textarea{min-height:88px;resize:vertical}
   </div>
   <div class="under">
     <div class="ctas"><button class="btn red" type="button" data-sample>Get a free sample</button><a class="btn" href="#work">See my work</a></div><p class="freeline">Send me your video and I will edit a free sample of it.</p>
-    <div class="proof"><span>5 years editing video</span><span>About a year on real estate reels</span><span>Premiere Pro Â· After Effects Â· AI</span></div>
+    <div class="proof"><span>5 years editing video</span><span>About a year on real estate reels</span><span>Premiere Pro · After Effects · AI</span></div>
   </div>
   </div>
 </div></section>
@@ -311,10 +311,10 @@ textarea{min-height:88px;resize:vertical}
   </div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>Â© 2026 Hossein Torkzadeh Â· Hossein.Cuts Â· WhatsApp <a href="https://wa.me/15053750170">+1 (505) 375-0170</a></span><a href="#top">Back to top</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Hossein Torkzadeh · Hossein.Cuts · WhatsApp <a href="https://wa.me/15053750170">+1 (505) 375-0170</a></span><a href="#top">Back to top</a></div></footer>
 
 <dialog id="dlg" aria-labelledby="dt">
-  <div class="dh"><div><h2 id="dt" style="font-size:clamp(26px,3vw,34px)">Get a free sample</h2><p>Send one reel or tour you have already posted. I'll edit a free sample of it and send it back to you.</p></div><button class="x" type="button" id="close" aria-label="Close">Ã—</button></div>
+  <div class="dh"><div><h2 id="dt" style="font-size:clamp(26px,3vw,34px)">Get a free sample</h2><p>Send one reel or tour you have already posted. I'll edit a free sample of it and send it back to you.</p></div><button class="x" type="button" id="close" aria-label="Close">×</button></div>
   <form id="f" novalidate>
     <div class="f"><label for="n">Name</label><input id="n" name="name" autocomplete="name" required></div>
     <div class="f"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></div>
@@ -367,7 +367,7 @@ const N=R.length,STEP=360/N,cards=[...ring.children],pr=document.getElementById(
 let act=0,held=false,timer=null,seen=false,cw=300,rad=400;
 const lay=()=>{const W=stage.clientWidth;cw=Math.max(140,Math.min(280,W*.3));rad=cw*1.15;stage.style.setProperty('--cw',cw+'px');stage.style.setProperty('--pp',(rad*3.2)+'px');stage.style.setProperty('--sh',(cw*16/9*1.12+30)+'px');cards.forEach((c,i)=>c.style.transform=`rotateY(${i*STEP}deg) translateZ(${-rad}px)`);turn()};
 const turn=()=>{ring.style.transform=`translateZ(${rad*.9}px) rotateY(${-act*STEP}deg)`;cards.forEach((c,i)=>{const d=Math.min((i-act+N)%N,(act-i+N)%N);c.classList.toggle('act',i===act);c.tabIndex=d<=1?0:-1;c.style.pointerEvents=d<=1?'auto':'none';const v=c.querySelector('video');if(i!==act&&!v.paused)stopV(v)});draw()};
-const draw=()=>{const r=RO[act];now.innerHTML=`${r.t}<span>${r.lab} Â· ${fmt(r.d)} Â· ${r.c.length+1} shots</span>`;
+const draw=()=>{const r=RO[act];now.innerHTML=`${r.t}<span>${r.lab} · ${fmt(r.d)} · ${r.c.length+1} shots</span>`;
  pr.innerHTML=`<div class="prh"><b class="tcd">00:00:00:00</b><span>${r.id.replace('-','_')}_v01</span><div class="tb"><button type="button" class="rs" title="Play from the start">${IR}<em>From start</em></button><button type="button" class="sd" aria-pressed="${SND}">${sdHtml()}</button></div></div><div class="lanes"><span></span><div class="ruler"></div><span>V1</span><div class="v1">${clips(r)}</div><span>A1</span><div class="a1"><i class="clip" style="left:0;width:100%">${[...r.w].map(h=>`<i style="height:${15+h*9}%"></i>`).join('')}</i></div><i class="head-line"></i></div>`};
 const front=()=>cards[act].querySelector('video');
 const tick=()=>{const v=front(),hl=pr.querySelector('.head-line'),tcd=pr.querySelector('.tcd');if(v&&hl&&v.duration){const p=v.currentTime/v.duration;hl.style.left=`calc(32px + ${p} * (100% - 32px) - 1px)`;tcd.textContent=tc(v.currentTime);pr.setAttribute('aria-valuenow',Math.round(p*100))}box.querySelectorAll('.bw').forEach(w=>{const x=w.querySelector('video'),b=w.querySelector('.bar');if(x.duration){const p=x.currentTime/x.duration*100;b.firstChild.style.width=p+'%';b.setAttribute('aria-valuenow',Math.round(p))}});requestAnimationFrame(tick)};
