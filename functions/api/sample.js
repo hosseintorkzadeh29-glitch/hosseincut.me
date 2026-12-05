@@ -46,7 +46,7 @@ export async function onRequestPost({ request, env }) {
 
   // Web3Forms blocks server-to-server calls (Cloudflare challenge on the free plan),
   // so after Turnstile passes we hand the payload + key to the browser, which posts it.
-  if (!env.WEB3FORMS_KEY) return json({ ok: false, error: 'Could not send right now. Please email hossein@hosseincut.me or message me on WhatsApp.' }, 502);
+  if (!env.WEB3FORMS_KEY) return json({ ok: false, error: 'Mail setup is incomplete (key). Could not send right now. Please email hossein@hosseincut.me or message me on WhatsApp.' }, 502);
   return json({
     ok: true,
     send: {
