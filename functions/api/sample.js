@@ -1,5 +1,5 @@
 // Cloudflare Pages Function: POST /api/sample
-// 1) honeypot  2) Turnstile server-side check  3) deliver to HosseinTK@hosseincut.me
+// 1) honeypot  2) Turnstile server-side check  3) deliver to hossein@hosseincut.me
 // Secrets (Pages > Settings > Variables and secrets): TURNSTILE_SECRET, WEB3FORMS_KEY
 
 const json = (obj, status = 200) =>
@@ -56,7 +56,7 @@ export async function onRequestPost({ request, env }) {
   });
   const out = await res.json().catch(() => ({}));
   if (!res.ok || !out.success)
-    return json({ ok: false, error: 'Could not send right now. Please email HosseinTK@hosseincut.me or message me on WhatsApp.' }, 502);
+    return json({ ok: false, error: 'Could not send right now. Please email hossein@hosseincut.me or message me on WhatsApp.' }, 502);
   return json({ ok: true });
 }
 

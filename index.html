@@ -23,7 +23,7 @@
 <meta property="og:description" content="Listing tours and agent reels with a hook in the first second. Get a free sample edit on your own video.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","telephone":"+1-505-375-0170","email":"mailto:HosseinTK@hosseincut.me","url":"https://hosseincut.me","name":"Hossein Torkzadeh","jobTitle":"Short-form video editor for real estate","sameAs":["https://www.instagram.com/hossein.cuts/","https://www.linkedin.com/in/hossein-torkzadeh-03280a3b1/","https://www.tiktok.com/@hossein.cuts","https://www.facebook.com/profile.php?id=61596292689479","https://www.threads.com/@hossein.cuts"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","telephone":"+1-505-375-0170","email":"mailto:hossein@hosseincut.me","url":"https://hosseincut.me","name":"Hossein Torkzadeh","jobTitle":"Short-form video editor for real estate","sameAs":["https://www.instagram.com/hossein.cuts/","https://www.linkedin.com/in/hossein-torkzadeh-03280a3b1/","https://www.tiktok.com/@hossein.cuts","https://www.facebook.com/profile.php?id=61596292689479","https://www.threads.com/@hossein.cuts"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
@@ -199,7 +199,7 @@ textarea{min-height:88px;resize:vertical}
 <body>
 <header class="nav"><div class="wrap">
   <a class="logo" href="#top"><b>HOSSEIN</b>.CUTS</a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a></nav>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a><a href="/before-after">Before / After</a></nav>
   <button class="btn red" type="button" data-sample>Free sample</button>
 </div></header>
 
@@ -301,7 +301,7 @@ textarea{min-height:88px;resize:vertical}
 <section class="band contact" id="contact"><div class="wrap">
   <div><h2>Got a listing to show?</h2><p>Send me your video and I'll edit a free sample of it, so you see the difference on your own footage before we talk about price. Prefer to chat? Message me on WhatsApp.</p><button class="btn" type="button" data-sample>Get a free sample</button></div>
   <div class="socials">
-    <a href="mailto:HosseinTK@hosseincut.me">Email <span>HosseinTK@hosseincut.me</span></a><a href="https://wa.me/15053750170">WhatsApp / text <span>+1 (505) 375-0170</span></a>
+    <a href="mailto:hossein@hosseincut.me">Email <span>hossein@hosseincut.me</span></a><a href="https://wa.me/15053750170">WhatsApp / text <span>+1 (505) 375-0170</span></a>
     <a href="https://www.instagram.com/hossein.cuts/">Instagram <span>@hossein.cuts</span></a>
     <a href="https://www.linkedin.com/in/hossein-torkzadeh-03280a3b1/">LinkedIn <span>Hossein Torkzadeh</span></a>
     <a href="https://www.tiktok.com/@hossein.cuts">TikTok <span>@hossein.cuts</span></a>
@@ -326,7 +326,7 @@ textarea{min-height:88px;resize:vertical}
     <div class="f w"><div id="ts" data-sitekey="0x4AAAAAAGg_XaLoMuvQKiTo"></div></div>
     <div class="f w"><button class="btn red" type="submit" id="sendbtn">Request my free sample</button></div>
     <p class="ok" id="ok" role="status"></p>
-    <p class="small f w">Rather message me? Email <a href="mailto:HosseinTK@hosseincut.me">HosseinTK@hosseincut.me</a> or WhatsApp <a href="https://wa.me/15053750170">+1 (505) 375-0170</a>.</p>
+    <p class="small f w">Rather message me? Email <a href="mailto:hossein@hosseincut.me">hossein@hosseincut.me</a> or WhatsApp <a href="https://wa.me/15053750170">+1 (505) 375-0170</a>.</p>
   </form>
 </dialog>
 
@@ -404,8 +404,8 @@ f.addEventListener('submit',e=>{e.preventDefault();
  const fd=new FormData(f);
  fetch('/api/sample',{method:'POST',body:fd}).then(r=>r.json().catch(()=>({ok:false}))).then(j=>{
   if(j&&j.ok){ok.textContent='Thanks, '+document.getElementById('n').value.trim()+'. I got your request. I will reply by email with a delivery date for your sample, usually within one business day.';f.reset()}
-  else{ok.textContent=(j&&j.error)||'Something went wrong. Please email HosseinTK@hosseincut.me or message me on WhatsApp.'}
- }).catch(()=>{ok.textContent='Could not send. Please email HosseinTK@hosseincut.me or message me on WhatsApp.'}).finally(()=>{btn.disabled=false;if(window.turnstile&&tsId!==null)turnstile.reset(tsId)});
+  else{ok.textContent=(j&&j.error)||'Something went wrong. Please email hossein@hosseincut.me or message me on WhatsApp.'}
+ }).catch(()=>{ok.textContent='Could not send. Please email hossein@hosseincut.me or message me on WhatsApp.'}).finally(()=>{btn.disabled=false;if(window.turnstile&&tsId!==null)turnstile.reset(tsId)});
 });
 let tsId=null;const mountTs=()=>{if(tsId!==null)return;const el=document.getElementById('ts');if(window.turnstile&&el&&el.dataset.sitekey&&!el.dataset.sitekey.startsWith('__'))tsId=turnstile.render(el,{sitekey:el.dataset.sitekey,theme:'light'})};
 let tsLoaded=false;const loadTs=()=>{if(tsLoaded)return;tsLoaded=true;const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;document.head.appendChild(s)};
