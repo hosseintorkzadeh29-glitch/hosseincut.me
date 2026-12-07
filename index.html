@@ -71,9 +71,8 @@ p{margin:0}
 .intro{grid-area:v;justify-self:center;position:relative;height:min(78svh,660px);aspect-ratio:9/16;max-width:100%;border-radius:28px;overflow:hidden;background:var(--deep);border:6px solid var(--deep);box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
 .under{grid-area:b;align-self:start;flex-direction:column;align-items:flex-start}
 .intro img,.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.intro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55))}
 .play{position:absolute;left:50%;top:74%;transform:translate(-50%,-50%);z-index:2;width:clamp(64px,8vw,92px);aspect-ratio:1;border-radius:50%;border:0;background:var(--red);cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(227,23,30,.7)}
-.play svg{width:38%;fill:#fff;margin-left:8%}
+.play svg{width:38%;fill:#fff;margin-left:8%}.snd{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:2;border:0;border-radius:99px;padding:10px 18px;background:var(--red);color:#fff;font:600 14px Montserrat,sans-serif;white-space:nowrap;cursor:pointer}.play[hidden],.snd[hidden]{display:none}
 .cap{position:absolute;left:clamp(16px,3vw,28px);bottom:clamp(14px,2.4vw,24px);z-index:2;color:#fff;font-weight:700;font-size:clamp(14px,1.6vw,18px)}
 .cap span{display:block;font-weight:500;font-size:14px;opacity:.85}
 .slot{position:absolute;right:14px;top:14px;z-index:2;font:600 13px Montserrat,sans-serif;color:#fff;background:rgba(0,0,0,.55);border:1px dashed rgba(255,255,255,.6);padding:6px 10px;border-radius:10px}
@@ -211,10 +210,9 @@ textarea{min-height:88px;resize:vertical}
     <p class="lede" style="font-size:clamp(18px,1.8vw,22px);color:var(--ink);font-weight:500">I help agents get their listings in front of more buyers, and turn those views into calls.</p>
   </div>
   <div class="intro" id="intro">
-    <img src="media/hossein.jpg" alt="Hossein Torkzadeh introducing his editing work">
+    <video id="iv" src="media/intro.mp4" poster="media/intro-cover.jpg" preload="metadata" playsinline aria-label="Hossein Torkzadeh introducing his editing work"></video>
     <button class="play" id="play" type="button" aria-label="Play intro video"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></button>
-    <p class="cap">Hi, I'm Hossein.<span>What I do for agents, in one minute</span></p>
-    <span class="slot">Your intro video goes here</span>
+    <button class="snd" id="snd" type="button" hidden>Tap for sound</button>
   </div>
   <div class="under">
     <div class="ctas"><button class="btn red" type="button" data-sample>Get a free sample</button><a class="btn" href="#work">See my work</a></div><p class="freeline">Send me your video and I will edit a free sample of it.</p>
@@ -386,10 +384,15 @@ pr.addEventListener('click',e=>{if(e.target.closest('.rs'))restart(front())});sc
 pr.addEventListener('keydown',e=>{const v=front();if(!v.duration)return;if(e.key==='ArrowRight')v.currentTime=Math.min(v.duration,v.currentTime+2);if(e.key==='ArrowLeft')v.currentTime=Math.max(0,v.currentTime-2)});
 const ro=new ResizeObserver(lay);ro.observe(stage);
 const io2=new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen)auto();else clearInterval(timer);turn()},{threshold:.25});io2.observe(stage);const intro=document.getElementById('intro');
-/* intro video: drop media/intro.mp4 into the repo and the play button appears; until then no dead button */
-{const pb=document.getElementById('play'),slot=intro.querySelector('.slot');slot.hidden=true;pb.hidden=true;
-fetch('media/intro.mp4',{method:'HEAD'}).then(r=>{if(!r.ok||!/video/.test(r.headers.get('content-type')||''))return;pb.hidden=false;
- pb.addEventListener('click',()=>{const v=document.createElement('video');v.src='media/intro.mp4';v.poster='media/hossein.jpg';v.controls=true;v.playsInline=true;v.autoplay=true;intro.querySelector('img').replaceWith(v);pb.hidden=true;intro.querySelector('.cap').hidden=true;intro.classList.add('on')})}).catch(()=>{})}
+/* intro video: cover first, starts on the first scroll; browsers may only allow it muted, then "Tap for sound" shows */
+{const v=document.getElementById('iv'),pb=document.getElementById('play'),sb=document.getElementById('snd');let started=false,auto2=false;
+const go=muted=>{started=true;v.controls=true;pb.hidden=true;v.muted=muted;
+ v.play().then(()=>{sb.hidden=!v.muted}).catch(()=>{if(!v.muted)go(true);else{started=false;v.controls=false;pb.hidden=false}})};
+pb.addEventListener('click',()=>go(false));
+sb.addEventListener('click',()=>{v.muted=false;v.currentTime=0;v.play();sb.hidden=true});
+v.addEventListener('volumechange',()=>{if(!v.muted)sb.hidden=true});
+addEventListener('scroll',()=>{if(!started)go(false)},{once:true,passive:true});
+new IntersectionObserver(es=>{const on=es[0].intersectionRatio>=.3;if(!on&&!v.paused){v.pause();auto2=true}else if(on&&auto2){auto2=false;v.play().catch(()=>{})}},{threshold:[0,.3]}).observe(v)}
 const dlg=document.getElementById('dlg'),f=document.getElementById('f'),ok=document.getElementById('ok');
 document.querySelectorAll('[data-sample]').forEach(b=>b.addEventListener('click',()=>{ok.textContent='';if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');document.getElementById('n').focus()}));
 document.getElementById('close').addEventListener('click',()=>dlg.close());
