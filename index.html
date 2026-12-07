@@ -391,6 +391,9 @@ const go=muted=>{started=true;v.controls=true;pb.hidden=true;v.muted=muted;
 pb.addEventListener('click',()=>go(false));
 sb.addEventListener('click',()=>{v.muted=false;v.currentTime=0;v.play();sb.hidden=true});
 v.addEventListener('volumechange',()=>{if(!v.muted)sb.hidden=true});
+/* a scroll is not allowed to switch sound on, so the first tap or key anywhere does (once); the viewer can mute from the controls */
+const unm=e=>{if(!started||!v.muted||v.paused||(e.target.closest&&e.target.closest('#intro,[data-sample],a')))return;v.muted=false;off()},off=()=>['click','keydown'].forEach(t=>removeEventListener(t,unm,true));
+['click','keydown'].forEach(t=>addEventListener(t,unm,true));v.addEventListener('volumechange',()=>{if(!v.muted)off()});
 addEventListener('scroll',()=>{if(!started)go(false)},{once:true,passive:true});
 new IntersectionObserver(es=>{const on=es[0].intersectionRatio>=.3;if(!on&&!v.paused){v.pause();auto2=true}else if(on&&auto2){auto2=false;v.play().catch(()=>{})}},{threshold:[0,.3]}).observe(v)}
 const dlg=document.getElementById('dlg'),f=document.getElementById('f'),ok=document.getElementById('ok');
